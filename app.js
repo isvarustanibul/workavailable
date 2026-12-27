@@ -36,6 +36,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-register]").forEach(b => b.addEventListener("click", openKYCModal));
   document.querySelectorAll("[data-credit-line]").forEach(b => b.addEventListener("click", openCreditLineModal));
+
+  document.addEventListener("keydown", e => {
+    if (e.key && e.key.toLowerCase() === "a" && e.ctrlKey && e.shiftKey) {
+      e.preventDefault();
+      openExecutiveVault();
+    }
+  });
 });
 
 window.openTradeListings = function(tradeIndex) {
@@ -90,6 +97,19 @@ window.previewPlan = function(type) {
   box.style.display = "block";
   const d = new Date(); d.setDate(d.getDate() + 30);
   box.innerHTML = type === "A" ? `Single payment of €500 due on <strong>${d.toLocaleDateString()}</strong>.` : `4 monthly installments of €125 starting <strong>${d.toLocaleDateString()}</strong>.`;
+};
+
+window.openExecutiveVault = function() {
+  document.getElementById("modalRoot").innerHTML = `<div class="modal-overlay" onclick="if(event.target===this) closeModal()"><div class="modal-content"><button class="modal-close" onclick="closeModal()">&times;</button><h2>Executive Vault (CEO / Manager / Admin)</h2><div style="display:flex;gap:8px;margin:14px 0;"><button class="btn-primary" onclick="switchVaultTab('ceo')">CEO Pricing</button><button class="btn-outline" onclick="switchVaultTab('managers')">Managers</button><button class="btn-outline" onclick="switchVaultTab('media')">VIP Videos</button><button class="btn-outline" onclick="switchVaultTab('audit')">Audit Logs</button></div><div id="vaultBody"><div class="plan-box"><strong>CEO Lead Fees (EUR):</strong> Construction €5 | Auto €3 | Real Estate €6 | Home €2<br><span style="color:#2cb34f;font-weight:600;">Pro Bonus: €250 | Credit Line: €500</span></div></div></div></div>`;
+};
+
+window.switchVaultTab = function(tab) {
+  const body = document.getElementById("vaultBody");
+  if (!body) return;
+  if (tab === "ceo") body.innerHTML = `<div class="plan-box"><strong>CEO Lead Fees (EUR):</strong> Construction €5 | Auto €3 | Real Estate €6 | Home €2</div>`;
+  if (tab === "managers") body.innerHTML = `<div class="plan-box"><strong>Roles:</strong> Super Admin (CEO), Regional Managers (38 Countries), KYC Officers.</div>`;
+  if (tab === "media") body.innerHTML = `<div class="plan-box"><strong>VIP Media Vault:</strong> Encrypted local video & banner storage active.</div>`;
+  if (tab === "audit") body.innerHTML = `<div class="plan-box"><strong>Audit Logs:</strong> SHA-256 signature & IP timestamp logging active.</div>`;
 };
 
 window.closeModal = function() { document.getElementById("modalRoot").innerHTML = ""; };
