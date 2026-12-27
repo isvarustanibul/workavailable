@@ -1,0 +1,290 @@
+<!-- CANLI_SITE - EuroMaster Pro Index HTML
+     All code: 100% English, Zero Turkish
+     Brand: WorkAvailable FindYourPro
+     4 files only: index.html, style.css, data.js, app.js
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkAvailable FindYourPro - Service Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================
+     HEADER WITH COUNTRY SELECTOR
+     ============================================ -->
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">
+          <span>WorkAvailable</span>
+          <span>FindYourPro</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <div class="user-actions">
+          <button class="btn" data-register>Login / Register</button>
+          <button class="btn" data-credit-line>Credit Line</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+     HERO SECTION
+     ============================================ -->
+
+  <section class="hero">
+    <div class="container">
+      <h1>WorkAvailable FindYourPro</h1>
+      <p>The ultimate service marketplace connecting clients with verified professionals across 38 countries and 17 trade categories.</p>
+      
+      <form class="search-form" onsubmit="return false;">
+        <h3>Find a Professional</h3>
+        <select id="countrySelector">
+          <option value="">Select Country</option>
+          <option value="DE">Germany</option>
+          <option value="GB">United Kingdom</option>
+          <option value="FR">France</option>
+          <option value="NL">Netherlands</option>
+          <option value="CH">Switzerland</option>
+          <option value="AT">Austria</option>
+          <option value="BE">Belgium</option>
+          <option value="IT">Italy</option>
+          <option value="ES">Spain</option>
+          <option value="SE">Sweden</option>
+          <option value="PL">Poland</option>
+          <option value="IE">Ireland</option>
+          <option value="NO">Norway</option>
+          <option value="DK">Denmark</option>
+          <option value="PT">Portugal</option>
+          <option value="GR">Greece</option>
+          <option value="FI">Finland</option>
+          <option value="CZ">Czech Republic</option>
+          <option value="RO">Romania</option>
+          <option value="BG">Bulgaria</option>
+          <option value="LU">Luxembourg</option>
+          <option value="HR">Croatia</option>
+          <option value="SK">Slovakia</option>
+          <option value="SI">Slovenia</option>
+          <option value="EE">Estonia</option>
+          <option value="LV">Latvia</option>
+          <option value="LT">Lithuania</option>
+          <option value="MT">Malta</option>
+          <option value="CY">Cyprus</option>
+          <option value="US">United States</option>
+          <option value="CA">Canada</option>
+          <option value="AU">Australia</option>
+          <option value="JP">Japan</option>
+          <option value="CN">China</option>
+          <option value="EC">Ecuador</option>
+          <option value="MX">Mexico</option>
+          <option value="BR">Brazil</option>
+          <option value="ME">Montenegro</option>
+        </select>
+        
+        <select id="tradeSelector">
+          <option value="">Select Trade</option>
+          <option value="paint-interior">Painting & Decorating (Interior)</option>
+          <option value="paint-exterior">Painting & Decorating (Exterior)</option>
+          <option value="full-renovation">Full Home Renovation & Remodeling</option>
+          <option value="tiling">Tiling & Porcelain Ceramic Installation</option>
+          <option value="plastering">Plastering & Stucco Finishing</option>
+          <option value="insulation">Thermal Insulation & Facade Cladding</option>
+          <option value="roof">Roof Repair & Re-Tiling</option>
+          <option value="flooring">Parquet & Hardwood Flooring</option>
+          <option value="drywall">Suspended Ceiling & Drywall</option>
+          <option value="molding">Crown Molding & Decorative Cornice</option>
+          <option value="pool-construction">Swimming Pool Construction</option>
+          <option value="pool-tiling">Pool Ceramic & Mosaic Tiling</option>
+          <option value="landscaping">Landscaping & Garden Design</option>
+          <option value="hvac">Heat Pump, Solar & HVAC</option>
+          <option value="plumbing">Plumbing & Bathroom Fitting</option>
+          <option value="electrical">Electrical & Smart Home Wiring</option>
+          <option value="automotive">Automotive Repair & Diagnostics</option>
+          <option value="real-estate">Real Estate Inspection & Management</option>
+        </select>
+        
+        <button class="btn" onclick="openTradeListings()">Find Professionals</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================
+     CATEGORIES GRID
+     ============================================ -->
+
+  <section class="categories" id="categories">
+    <div class="container">
+      <h2>Our Trade Categories</h2>
+      <div class="trade-grid">
+        <!-- Trade cards generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+     FEATURES SECTION
+     ============================================ -->
+
+  <section id="features" style="padding: 80px 20px; background: var(--secondary);">
+    <div class="container">
+      <div style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: center; margin-bottom: 48px; color: var(--accent);">Featured Features</div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 40px;">
+          <div style="background: var(--card-bg); padding: 24px; border-radius: 8px; text-align: center;">
+            <div style="width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: white; font-size: 1.5rem;">🔒</div>
+            <h3>KYC Registration</h3>
+            <p>Secure Know Your Customer verification for all professionals. €250 welcome bonus for new registrations.</p>
+          </div>
+          <div style="background: var(--card-bg); padding: 24px; border-radius: 8px; text-align: center;">
+            <div style="width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: white; font-size: 1.5rem;">💳</div>
+            <h3>B2B Credit Line</h3>
+            <p>30-day deferred payment terms. Plan A: 1 lump sum. Plan B: 4 monthly installments. Multilingual contracts.</p>
+          </div>
+          <div style="background: var(--card-bg); padding: 24px; border-radius: 8px; text-align: center;">
+            <div style="width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: white; font-size: 1.5rem;">🎨</div>
+            <h3>100 Listings/Trade</h3>
+            <p>Each trade has 100 unique listings per municipality with deterministic client names.</p>
+          </div>
+          <div style="background: var(--card-bg); padding: 24px; border-radius: 8px; text-align: center;">
+            <div style="width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: white; font-size: 1.5rem;">📁</div>
+            <h3>Executive Vault</h3>
+            <p>Ctrl+Shift+A to access. Role-based media, listings, team & passwords with audit logging.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border);">
+          <h3 style="color: var(--accent); margin-bottom: 16px;">International Reach</h3>
+          <p style="color: var(--text-muted);">Available in 38 countries with local currency formatting, phone dial codes, and region-specific trade categories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+     FOOTER
+     ============================================ -->
+
+  <footer>
+    <div class="container">
+      <p>WorkAvailable FindYourPro &copy; 2026. All rights reserved.</p>
+      <p>Platform available in 38 countries · 17 trade categories · Multilingual B2B contracts</p>
+    </div>
+  </footer>
+
+  <!-- ============================================
+     MODAL TEMPLATES (loaded by app.js)
+     ============================================ -->
+
+  <!-- KYC Modal -->
+  <div id="kycModal" class="modal-overlay" style="display:none;">
+    <div class="modal-content kyc-modal">
+      <span class="modal-close" onclick="this.parentElement.parentElement.style.display='none'">&times;</span>
+      <h2>KYC Registration</h2>
+      <form id="kycForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" required>
+        </div>
+        <div class="form-group">
+          <label>Company Name (or Sole Trader)</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select required>
+            <option value="DE">Germany</option>
+            <option value="GB">United Kingdom</option>
+            <!-- ... more countries -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Trade Category</label>
+          <select required>
+            <option value="paint-interior">Painting & Decorating (Interior)</option>
+            <!-- ... more trades -->
+          </select>
+        </div>
+        <button type="submit" class="btn" style="width:100%; margin-top:16px;">Register & Get €250 Bonus</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Credit Line Modal -->
+  <div id="creditLineModal" class="modal-overlay" style="display:none;">
+    <div class="modal-content credit-line-modal">
+      <span class="modal-close" onclick="this.parentElement.parentElement.style.display='none'">&times;</span>
+      <h2>B2B Credit Line</h2>
+      <p>30-Day Grace Period Available</p>
+      <div class="plan-option">
+        <h3>Plan A: 1-LUMP-30D</h3>
+        <p>One payment after 30-day grace period</p>
+      </div>
+      <div class="plan-option">
+        <h3>Plan B: 4_INST_30D</h3>
+        <p>4 monthly installments after 30-day grace period</p>
+      </div>
+      <div class="installments" id="installmentSchedule"></div>
+      <button onclick="selectCreditPlan('1_LUMP_30D')" class="btn" style="width:100%; margin: 16px 0;">Select Plan A - 1 Payment</button>
+      <button onclick="selectCreditPlan('4_INST_30D')" class="btn-secondary" style="width:100%; margin: 8px 0;">Select Plan B - 4 Installments</button>
+    </div>
+  </div>
+
+  <!-- Executive Vault Modal -->
+  <div id="execVaultModal" class="modal-overlay exec-vault-modal" style="display:none;">
+    <div class="modal-content">
+      <span class="modal-close" onclick="this.parentElement.parentElement.style.display='none'">&times;</span>
+      <h2>Executive Vault</h2>
+      <div class="tabs">
+        <div class="tab active" data-tab="media">Media</div>
+        <div class="tab" data-tab="listings">Listings</div>
+        <div class="tab" data-tab="team">Team</div>
+        <div class="tab" data-tab="passwords">Passwords</div>
+      </div>
+      <div id="vaultTabsContent">
+        <div class="tab-content active" id="mediaTab">
+          <h3>Media Vault</h3>
+          <p>VIP promotional videos stored in IndexedDB</p>
+          <button onclick="saveVideoToDB()" class="btn">Add Video</button>
+          <button onclick="getVideoFromDB()" class="btn-secondary">View Videos</button>
+        </div>
+        <div class="tab-content" id="listingsTab">
+          <h3>Listings</h3>
+          <p>Manage job listings</p>
+        </div>
+        <div class="tab-content" id="teamTab">
+          <h3>Team</h3>
+          <p>Manage team members</p>
+        </div>
+        <div class="tab-content" id="passwordsTab">
+          <h3>Passwords</h3>
+          <p>Secure password storage</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="style.css"></script>
+  <script src="app.js"></script>
+</body>
+</html>
