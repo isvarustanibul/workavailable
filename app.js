@@ -111,4 +111,18 @@ window.openExecutiveVault = function(role = "CEO") {
 
 window.switchVaultTab = function(tab) {
   const b = document.getElementById("vaultBody");
-  if (tab === "ceo") {
+  if (tab === "ceo") {    b.innerHTML = `<form id="cF"><div class="form-group"><label>Lead Fee (€)</label><input type="number" id="f1" value="${ceoConfig.constructionFee}" /></div><div class="form-group"><label>Bonus (€)</label><input type="number" id="f2" value="${ceoConfig.welcomeBonus}" /></div><div class="form-group"><label>Credit (€)</label><input type="number" id="f3" value="${ceoConfig.creditLimit}" /></div><button type="submit" class="btn-primary" style="width:100%">Save</button></form>`;
+    document.getElementById("cF").onsubmit = e => { e.preventDefault(); ceoConfig = { constructionFee: +document.getElementById("f1").value, welcomeBonus: +document.getElementById("f2").value, creditLimit: +document.getElementById("f3").value }; localStorage.setItem("ceoConfig", JSON.stringify(ceoConfig)); logAudit("Pricing updated"); alert("Saved!"); };
+  }
+  if (tab === "managers") {
+    b.innerHTML = `<form id="mF" style="display:flex;gap:6px;margin-bottom:10px;"><input id="mn" placeholder="Name" required style="flex:1;padding:6px;" /><input id="mr" placeholder="Role" required style="flex:1;padding:6px;" /><button class="btn-primary">Add</button></form>` + managersList.map(m => `<div class="plan-box" style="display:flex;justify-content:space-between;"><span><b>${m.name}</b> (${m.role})</span><button onclick="managersList=managersList.filter(x=>x.id!==${m.id});localStorage.setItem('managersList',JSON.stringify(managersList));switchVaultTab('managers')">X</button></div>`).join("");
+    document.getElementById("mF").onsubmit = e => { e.preventDefault(); managersList.push({ id: Date.now(), name: document.getElementById("mn").value, role: document.getElementById("mr").value }); localStorage.setItem("managersList", JSON.stringify(managersList)); logAudit("Added manager"); switchVaultTab("managers"); };
+  }
+  if (tab === "media") {
+    b.innerHTML = `<form id="vF" style="display:flex;gap:6px;margin-bottom:10px;"><input id="vt" placeholder="Title" required style="flex:1;padding:6px;" /><input id="vu" placeholder="URL" required style="flex:1;padding:6px;" /><button class="btn-primary">Add</button></form>` + vipMediaList.map(v => `<div class="plan-box" style="display:flex;justify-content:space-between;"><span><b>${v.title}</b>: ${v.url}</span><button onclick="vipMediaList=vipMediaList.filter(x=>x.id!==${v.id});localStorage.setItem('vipMediaList',JSON.stringify(vipMediaList));switchVaultTab('media')">X</button></div>`).join("");
+    document.getElementById("vF").onsubmit = e => { e.preventDefault(); vipMediaList.push({ id: Date.now(), title: document.getElementById("vt").value, url: document.getElementById("vu").value }); localStorage.setItem("vipMediaList", JSON.stringify(vipMediaList)); logAudit("Added media"); switchVaultTab("media"); };
+  }
+  if (tab === "audit") b.innerHTML = auditLogs.map(l => `<div class="plan-box" style="padding:6px;"><small style="color:#2cb34f">${l.time}</small>: ${l.action}</div>`).join("");
+};
+
+window.closeModal = function() { document.getElementById("modalRoot").innerHTML = ""; };
