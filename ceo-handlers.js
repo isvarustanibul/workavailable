@@ -58,33 +58,46 @@
     ]
   };
 
+  // Kilitli (disabled) sözleşme butonlarını otomatik aktif et
+  setInterval(() => {
+    document.querySelectorAll("button[disabled]").forEach(btn => {
+      const txt = btn.textContent.trim();
+      if (txt === "Sözleşme Oluştur" || txt === "Elektronik İmzaya Gönder") {
+        btn.disabled = false;
+        btn.removeAttribute("disabled");
+        btn.style.opacity = "1";
+        btn.style.cursor = "pointer";
+      }
+    });
+  }, 400);
+
   document.addEventListener("click", function (event) {
     const button = event.target.closest("button");
     if (!button) return;
 
     const label = button.textContent.trim();
     const modal = button.closest(".modal-content") || document.body;
-    const content = modal.querySelector("div[style*='border:1px solid #ddd']");
+    const content = modal.querySelector("div[style*='border:1px solid #ddd']") || modal.querySelector("div[style*='border']");
 
-    // 1. Kalan tüm CEO ana menü butonlarını çalıştır
     if (extraSections[label] && content) {
-      const itemsHtml = extraSections[label]
-        .map(item => `<li style="padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;"><span>${item}</span><span style="color:#2cb34f;font-weight:600;font-size:0.85rem;">Aktif</span></li>`)
-        .join("");
+      event.stopImmediatePropagation();
+      setTimeout(() => {
+        const itemsHtml = extraSections[label]
+          .map(item => `<li style="padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;"><span>${item}</span><span style="color:#2cb34f;font-weight:600;font-size:0.85rem;">Aktif</span></li>`)
+          .join("");
 
-      content.innerHTML = `
-        <h3 style="margin:0 0 8px;font-size:1.15rem;">👑 ${label}</h3>
-        <p style="margin:0 0 12px;color:#5f6672;font-size:0.9rem;">GotAJob FindYourPro — CEO Yönetim Modülü</p>
-        <ul style="list-style:none;padding:0;margin:0 0 14px;">${itemsHtml}</ul>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn-primary" onclick="alert('${label} ayarları güncellendi ve kaydedildi.')">Değişiklikleri Kaydet</button>
-        </div>
-      `;
+        content.innerHTML = `
+          <h3 style="margin:0 0 8px;font-size:1.15rem;">👑 ${label}</h3>
+          <p style="margin:0 0 12px;color:#5f6672;font-size:0.9rem;">GotAJob FindYourPro — CEO Yönetim Modülü</p>
+          <ul style="list-style:none;padding:0;margin:0 0 14px;">${itemsHtml}</ul>
+          <button type="button" class="btn-primary" onclick="alert('${label} ayarları kaydedildi.')">Değişiklikleri Kaydet</button>
+        `;
+      }, 20);
       return;
     }
 
-    // 2. Elektronik Sözleşmeler içindeki "Sözleşme Oluştur" butonu
     if (label === "Sözleşme Oluştur" && content) {
+      event.stopImmediatePropagation();
       let box = content.querySelector("#ceoContractPreview");
       if (!box) {
         box = document.createElement("div");
@@ -101,8 +114,8 @@
       return;
     }
 
-    // 3. Elektronik Sözleşmeler içindeki "Elektronik İmzaya Gönder" butonu
     if (label === "Elektronik İmzaya Gönder" && content) {
+      event.stopImmediatePropagation();
       let box = content.querySelector("#ceoContractPreview");
       if (!box) {
         box = document.createElement("div");
@@ -118,5 +131,5 @@
         <p style="margin:0;color:#5f6672;">SHA-256 Doğrulama Kodu: <code>${hash}</code> · Arşiv: <strong>Bağlandı</strong></p>
       `;
     }
-  });
+  }, true);
 })();
