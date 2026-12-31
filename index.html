@@ -1,23 +1,27 @@
-﻿<!DOCTYPE html>
+﻿
+
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WorkAvailable FindYourPro</title>
+  <title>GotAJob FindYourPro - Service Marketplace</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#" class="brand"><span class="brand-dot"></span>WorkAvailable <strong>FindYourPro</strong></a>
+      <a href="#" class="brand"><span class="brand-dot"></span>GotAJob <strong>FindYourPro</strong></a>
       <nav class="nav-links">
         <a href="#categories">Categories</a>
         <a href="#features">How It Works</a>
       </nav>
       <div class="nav-actions">
-        <select id="headerCountrySelect" class="country-pill"></select>
+        <select id="headerCountrySelect" class="country-pill" aria-label="Select Country"></select>
         <button type="button" class="btn-outline" data-credit-line>Credit Line</button>
-        <button type="button" class="btn-primary" data-register>Join as a Pro</button>
+        <button type="button" class="btn-outline" onclick="openMemberLogin()">Sign In</button>
+        <button type="button" class="btn-primary" onclick="openMemberRegister()">Join as a Pro</button>
       </div>
     </div>
   </header>
@@ -56,8 +60,8 @@
       <div class="features-grid">
         <div class="feature-card">
           <h3>🔒 KYC Verified Pros</h3>
-          <p>€250 welcome bonus upon verification.</p>
-          <button type="button" class="link-btn" data-register>Register Now →</button>
+          <p>Free registration and free quotes during the launch phase.</p>
+          <button type="button" class="link-btn" onclick="openMemberRegister()">Register Now →</button>
         </div>
         <div class="feature-card">
           <h3>💳 B2B Credit Line</h3>
@@ -69,7 +73,22 @@
   </section>
 
   <div id="modalRoot"></div>
+
   <script src="./data.js"></script>
   <script src="./app.js"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="https://jsdelivr.net"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./ceo-auth.js"></script>
+  <script src="./ceo-login.js"></script>
+  <script src="./member-auth.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
