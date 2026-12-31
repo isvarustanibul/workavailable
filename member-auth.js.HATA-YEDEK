@@ -1,0 +1,101 @@
+(function () {
+    "use strict";
+
+    function getClient() {
+        const client = window.workavailableSupabase;
+        if (!client) {
+            throw new Error("Supabase bağlantısı bulunamadı.");
+        }
+        return client;
+    }
+
+    function showMemberModal(mode = "register") {
+        const old = document.getElementById("memberAuthModal");
+        if (old) old.remove();
+
+        const modal = document.createElement("div");
+        modal.id = "memberAuthModal";
+        modal.style.cssText =
+            "position:fixed;inset:0;background:#0009;z-index:99999;" +
+            "display:flex;align-items:center;justify-content:center;padding:15px;";
+
+        modal.innerHTML = `
+          <div style="background:white;color:#222;padding:25px;
+                      border-radius:12px;width:100%;max-width:420px;
+                      max-height:90vh;overflow:auto">
+            <button type="button" id="memberClose"
+                    style="float:right">✕</button>
+
+            <h2 id="memberTitle">Üye Kaydı</h2>
+
+            <form id="memberForm">
+              <div id="memberRegisterFields">
+                <label>Üyelik Türü</label>
+                <select id="memberRole" style="width:100%;padding:10px">
+                  <option value="customer">Müşteri</option>
+                  <option value="professional">Usta</option>
+                  <option value="company">Firma</option>
+                </select>
+
+                <label>Ad Soyad / Firma Adı</label>
+                <input id="memberName" type="text"
+                       style="width:100%;padding:10px">
+              </div>
+
+              <label>E-posta</label>
+              <input id="memberEmail" type="email" required
+                     style="width:100%;padding:10px">
+
+              <label>Şifre</label>
+              <input id="memberPassword" type="password"
+                     minlength="8" required
+                     style="width:100%;padding:10px">
+
+              <button id="memberSubmit" type="submit"
+                      style="width:100%;padding:12px;margin-top:15px;
+                             background:#1769aa;color:white;border:0;
+                             border-radius:6px">
+                Kayıt Ol
+              </button>
+            </form>
+
+            <button type="button" id="memberSwitch"
+                    style="margin-top:12px">
+              Zaten üyeyim, giriş yap
+            </button>
+
+            <p id="memberMessage" role="status" aria-live="polite"></p>
+          </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        let currentMode = mode === "login" ? "login" : "register";
+
+        const form = modal.querySelector("#memberForm");
+        const message = modal.querySelector("#memberMessage");
+        const submit = modal.querySelector("#memberSubmit");
+
+        function updateMode() {
+            const registering = currentMode === "register";
+
+            modal.querySelector("#memberTitle").textContent =
+                registering ? "Üye Kaydı" : "Üye Girişi";
+
+            modal.querySelector("#memberRegisterFields").hidden =
+                !registering;
+
+            submit.textContent = registering ? "Kayıt Ol" : "Giriş Yap";
+
+            modal.querySelector("#memberSwitch").textContent =
+                registering
+                    ? "Zaten üyeyim, giriş yap"
+                    : "Hesabım yok, kayıt ol";
+
+            message.textContent = "";
+        }
+
+        modal.querySelector("#memberClose").onclick = () => modal.remove();
+
+        modal.querySelector("#memberSwitch").onclick = () => {
+            currentMode = currentMode === "register" ? "login" : "register

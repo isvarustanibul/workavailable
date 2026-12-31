@@ -1,0 +1,117 @@
+﻿(function () {
+    "use strict";
+
+    function openMemberForm(mode) {
+        const old = document.getElementById("memberAuthModal");
+        if (old) old.remove();
+
+        const modal = document.createElement("div");
+        modal.id = "memberAuthModal";
+        modal.style.cssText = "position:fixed;inset:0;background:#0009;z-index:99999;display:flex;align-items:center;justify-content:center;padding:15px";
+
+        modal.innerHTML = `
+        <div style="background:white;color:#222;padding:25px;border-radius:12px;width:100%;max-width:420px">
+            <button type="button" id="memberClose">Kapat</button>
+            <h2 id="memberTitle">Uye Kaydi</h2>
+            <form id="memberForm">
+                <div id="memberExtra">
+                    <select id="memberRole">
+                        <option value="customer">Musteri</option>
+                        <option value="professional">Usta</option>
+                        <option value="company">Firma</option>
+                    </select>
+                    <input id="memberName" placeholder="Ad Soyad veya Firma Adi">
+                </div>
+                <select id="memberCountry" required><option value="">Select Country</option></select><input id="memberCity" type="text" placeholder="City" required><select id="memberCategory" required><option value="">Select Service Category</option></select><input id="memberEmail" type="email" placeholder="E-posta" required>
+                <input id="memberPassword" type="password" placeholder="Sifre" minlength="8" required>
+                <button type="submit" id="memberSubmit">Kayit Ol</button>
+            </form>
+            <button type="button" id="memberSwitch">Giris Yap</button>
+            <p id="memberMessage"></p>
+        </div>`;
+
+        document.body.appendChild(modal);
+
+        let currentMode = mode;
+
+        const form = modal.querySelector("#memberForm");
+        const message = modal.querySelector("#memberMessage");
+        const submit = modal.querySelector("#memberSubmit");
+
+        function refresh() {
+            const register = currentMode === "register";
+            modal.querySelector("#memberTitle").textContent = register ? "Uye Kaydi" : "Uye Girisi";
+            modal.querySelector("#memberExtra").style.display = register ? "block" : "none";
+            submit.textContent = register ? "Kayit Ol" : "Giris Yap";
+            modal.querySelector("#memberSwitch").textContent = register ? "Giris Yap" : "Kayit Ol";
+        }
+
+        modal.querySelector("#memberClose").onclick = () => modal.remove();
+
+        modal.querySelector("#memberSwitch").onclick = () => {
+            currentMode = currentMode === "register" ? "login" : "register";
+            refresh();
+        };
+
+        form.onsubmit = async (event) => {
+            event.preventDefault();
+
+            const client = window.workavailableSupabase;
+
+            if (!client) {
+                message.textContent = "Supabase baglantisi bulunamadi.";
+                return;
+            }
+
+            const email = modal.querySelector("#memberEmail").value.trim();
+            const password = modal.querySelector("#memberPassword").value;
+            const name = modal.querySelector("#memberName").value.trim();
+            const role = modal.querySelector("#memberRole").value;
+
+            if (currentMode === "register" && !name) {
+                message.textContent = "Ad veya firma adi gerekli.";
+                return;
+            }
+
+            submit.disabled = true;
+
+            try {
+                let result;
+
+                if (currentMode === "register") {
+                    result = await client.auth.signUp({
+                        email,
+                        password,
+                        options: {
+                            data: {
+                                full_name: name,
+                                member_type: role
+                            }
+                        }
+                    });
+                } else {
+                    result = await client.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+                }
+
+                if (result.error) throw result.error;
+
+                message.textContent = currentMode === "register"
+                    ? "Kayit istegi alindi. E-posta dogrulamasi gerekebilir."
+                    : "Giris basarili.";
+
+            } catch (error) {
+                message.textContent = error.message;
+            } finally {
+                submit.disabled = false;
+            }
+        };
+
+        refresh();
+    }
+
+    window.openMemberRegister = () => openMemberForm("register");
+    window.openMemberLogin = () => openMemberForm("login");
+})();

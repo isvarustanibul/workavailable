@@ -1,0 +1,43 @@
+﻿(function () {
+    "use strict";
+
+    window.renderCEOCountries = function (target) {
+        if (!target) return;
+
+        const countries = window.EUROPEAN_COUNTRIES || [];
+
+        target.innerHTML = "";
+
+        const title = document.createElement("h2");
+        title.textContent = "🌍 CEO Ülke Yönetimi";
+        target.appendChild(title);
+
+        const info = document.createElement("p");
+        info.textContent =
+            "Sistemde tanımlı ülkeler: " + countries.length;
+        target.appendChild(info);
+
+        countries.forEach(function (country, index) {
+            const box = document.createElement("div");
+            box.className = "plan-box";
+            box.style.marginTop = "10px";
+
+            const name = document.createElement("strong");
+            name.textContent =
+                (index + 1) + ". " + country.name;
+
+            const code = document.createElement("p");
+            code.textContent = "Ülke kodu: " + country.code;
+
+            box.appendChild(name);
+            box.appendChild(code);
+            target.appendChild(box);
+        });
+
+        if (countries.length === 0) {
+            const warning = document.createElement("p");
+            warning.textContent = "Ülke verileri yüklenemedi.";
+            target.appendChild(warning);
+        }
+    };
+})();

@@ -1,0 +1,86 @@
+﻿(function () {
+    "use strict";
+
+    const ceoSections = [
+        "Genel Kontrol Merkezi",
+        "Gerçek Üye Yönetimi",
+        "Kredi Başvuruları",
+        "Kredi Limitleri",
+        "Elektronik Sözleşmeler",
+        "Ülke Yönetimi",
+        "Personel ve Yetkiler",
+        "İş İlanları",
+        "Finans ve Ödemeler",
+        "Çok Dilli Mesajlaşma",
+        "Canlı Destek",
+        "Reklam ve Kampanyalar",
+        "Güvenlik Merkezi",
+        "Yapay Zeka Asistanı",
+        "Site Düzenleme"
+    ];
+
+    function openCEOPrototype() {
+        const root = document.getElementById("modalRoot");
+
+        if (!root) {
+            alert("CEO panel alanı bulunamadı.");
+            return;
+        }
+
+        root.innerHTML = "";
+
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+
+        const panel = document.createElement("div");
+        panel.className = "modal-content";
+        panel.style.maxWidth = "1100px";
+
+        const title = document.createElement("h2");
+        title.textContent = "👑 CEO Kontrol Merkezi";
+
+        const info = document.createElement("p");
+        info.textContent = "İş Var Ustanı Bul | CEO Yönetim Taslağı";
+
+        const menu = document.createElement("div");
+        menu.style.cssText =
+            "display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:20px;";
+
+        const content = document.createElement("div");
+        content.style.cssText =
+            "margin-top:20px;padding:20px;border:1px solid #ddd;border-radius:10px;";
+
+        const close = document.createElement("button");
+        close.textContent = "Kapat";
+        close.className = "btn-outline";
+        close.onclick = () => root.innerHTML = "";
+
+        ceoSections.forEach(section => {
+            const button = document.createElement("button");
+            button.textContent = section;
+            button.className = "btn-outline";
+
+            button.onclick = () => {
+                content.textContent =
+                    section + " bölümü seçildi. Yönetim özellikleri bu alana eklenecek.";
+            };
+
+            menu.appendChild(button);
+        });
+
+        panel.appendChild(close);
+        panel.appendChild(title);
+        panel.appendChild(info);
+        panel.appendChild(menu);
+        panel.appendChild(content);
+        overlay.appendChild(panel);
+        root.appendChild(overlay);
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.ctrlKey && event.shiftKey && event.code === "KeyA") {
+            event.preventDefault();
+            openCEOPrototype();
+        }
+    });
+})();

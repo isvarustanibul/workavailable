@@ -1,0 +1,89 @@
+﻿(function () {
+    "use strict";
+
+    const key = "workavailable_country_managers";
+
+    window.renderCEOAccess = function (target) {
+        if (!target) return;
+
+        let managers = {};
+
+        try {
+            managers = JSON.parse(localStorage.getItem(key)) || {};
+        } catch (error) {
+            managers = {};
+        }
+
+        target.innerHTML = "";
+
+        const title = document.createElement("h2");
+        title.textContent = "👑 CEO Personel Erişim Yönetimi";
+        target.appendChild(title);
+
+        const info = document.createElement("p");
+        info.textContent =
+            "Ülke müdürleri ve bölgesel yöneticilerin erişim planları";
+        target.appendChild(info);
+
+        const countries = window.EUROPEAN_COUNTRIES || [];
+
+        countries.forEach(function (country) {
+
+            const manager = managers[country.code];
+
+            if (!manager || !manager.name) return;
+
+            const box = document.createElement("div");
+            box.className = "plan-box";
+            box.style.marginTop = "12px";
+
+            const heading = document.createElement("h3");
+            heading.textContent = country.name + " - " + manager.name;
+
+            const role = document.createElement("p");
+            role.textContent =
+                "Görev: " +
+                (manager.role === "regional" ? "Bölgesel Yönetici" : "Ülke Müdürü");
+
+            const status = document.createElement("p");
+
+            function update() {
+                status.textContent =
+                    "Yetki planı: " +
+                    (manager.status === "active" ? "Aktif" : "Pasif");
+            }
+
+            const disable = document.createElement("button");
+            disable.type = "button";
+            disable.textContent = "Erişimi Pasif Olarak İşaretle";
+
+            disable.onclick = function () {
+                if (!confirm("Bu yöneticinin yetki planı pasif yapılsın mı?")) return;
+
+                const updated = Object.assign({}, managers);
+                updated[country.code] = Object.assign({}, manager, {
+                    status: "passive"
+                });
+
+                try {
+                    localStorage.setItem(key, JSON.stringify(updated));
+                    managers = updated;
+                    manager.status = "passive";
+                    update();
+                    alert("Yetki planı pasif olarak kaydedildi.");
+                } catch (error) {
+                    alert("Kayıt yapılamadı.");
+                }
+            };
+
+            update();
+
+            box.appendChild(heading);
+            box.appendChild(role);
+            box.appendChild(status);
+            box.appendChild(disable);
+
+            target.appendChild(box);
+        });
+    };
+})();

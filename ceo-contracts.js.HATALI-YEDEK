@@ -1,0 +1,51 @@
+(function () {
+    "use strict";
+
+    window.renderCEOContracts = function (target) {
+        if (!target) return;
+
+        const countries = window.EUROPEAN_COUNTRIES || [];
+
+        target.innerHTML = `
+            <h2>📄 Elektronik Sözleşme Yönetimi</h2>
+
+            <p style="margin:12px 0;color:#666;">
+                Ülkelere göre kredi sözleşmeleri ve elektronik imza takibi
+            </p>
+
+            <div class="plan-box">
+                <label for="contractCountry">Ülke Seçimi</label>
+
+                <select id="contractCountry"
+                        style="width:100%;padding:10px;margin:10px 0;">
+
+                    ${countries.map(country => `
+                        <option value="${country.code}">
+                            ${country.name}
+                        </option>
+                    `).join("")}
+
+                </select>
+
+                <label for="contractLanguage">Sözleşme Dili</label>
+
+                <select id="contractLanguage"
+                        style="width:100%;padding:10px;margin:10px 0;">
+
+                    <option value="de">Almanca</option>
+                    <option value="en">İngilizce</option>
+                    <option value="fr">Fransızca</option>
+                    <option value="it">İtalyanca</option>
+                    <option value="es">İspanyolca</option>
+                    <option value="ru">Rusça</option>
+                    <option value="tr">Türkçe</option>
+
+                </select>
+            </div>
+
+            <h3 style="margin-top:20px;">Kredi Sözleşmesi Koşulları</h3>
+
+            <div class="plan-box">
+                <p>Faiz oranı: %0</p>
+                <p>Erteleme: 1 ay</p>
+               

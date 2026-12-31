@@ -1,0 +1,124 @@
+﻿(function () {
+    "use strict";
+
+    window.renderCEOCountries = function (target) {
+        if (!target) return;
+
+        const countries = window.EUROPEAN_COUNTRIES || [];
+
+        const statusKey = "workavailable_country_status";
+        const priceKey = "workavailable_country_prices";
+
+        function load(key) {
+            try {
+                return JSON.parse(localStorage.getItem(key)) || {};
+            } catch (error) {
+                return {};
+            }
+        }
+
+        const statuses = load(statusKey);
+        const prices = load(priceKey);
+
+        target.innerHTML = "";
+
+        const title = document.createElement("h2");
+        title.textContent = "🌍 CEO Ülke Yönetimi";
+        target.appendChild(title);
+
+        const info = document.createElement("p");
+        info.textContent = "Toplam ülke: " + countries.length;
+        target.appendChild(info);
+
+        countries.forEach(function (country, index) {
+
+            const box = document.createElement("div");
+            box.className = "plan-box";
+            box.style.marginTop = "12px";
+
+            const name = document.createElement("h3");
+            name.textContent = (index + 1) + ". " + country.name;
+
+            const status = document.createElement("p");
+
+            const statusButton = document.createElement("button");
+            statusButton.type = "button";
+
+            function updateStatus() {
+                const active = statuses[country.code] !== false;
+
+                status.textContent =
+                    "Durum: " + (active ? "Aktif" : "Pasif");
+
+                statusButton.textContent =
+                    active ? "Pasif Yap" : "Aktif Yap";
+            }
+
+            statusButton.onclick = function () {
+                const next = statuses[country.code] === false;
+                const updated = Object.assign({}, statuses, {
+                    [country.code]: next
+                });
+                try {
+                    localStorage.setItem(statusKey, JSON.stringify(updated));
+                    Object.assign(statuses, updated);
+                    updateStatus();
+                } catch (error) {
+                    alert("Durum kaydedilemedi.");
+                }
+            };
+
+            updateStatus();
+
+            const priceLabel = document.createElement("p");
+            priceLabel.textContent = "Teklif ücreti (EUR):";
+
+            const priceInput = document.createElement("input");
+            priceInput.type = "number";
+            priceInput.min = "0";
+            priceInput.step = "0.01";
+            priceInput.placeholder = "Örneğin 5.00";
+            priceInput.style.padding = "8px";
+            priceInput.style.marginRight = "8px";
+
+            if (prices[country.code] !== undefined) {
+                priceInput.value = prices[country.code];
+            }
+
+            const saveButton = document.createElement("button");
+            saveButton.type = "button";
+            saveButton.textContent = "Ücreti Kaydet";
+
+            saveButton.onclick = function () {
+                const raw = priceInput.value.trim();
+                const value = Number(raw);
+
+                if (raw === "" || !Number.isFinite(value) || value < 0) {
+                    alert("Geçerli bir ücret gir.");
+                    return;
+                }
+
+                const updated = Object.assign({}, prices, {
+                    [country.code]: value
+                });
+
+                try {
+                    localStorage.setItem(priceKey, JSON.stringify(updated));
+                    Object.assign(prices, updated);
+                    alert("Teklif ücreti kaydedildi.");
+                } catch (error) {
+                    alert("Ücret kaydedilemedi.");
+                }
+            };
+
+            box.appendChild(name);
+            box.appendChild(status);
+            box.appendChild(statusButton);
+            box.appendChild(priceLabel);
+            box.appendChild(priceInput);
+            box.appendChild(saveButton);
+
+            target.appendChild(box);
+        });
+    };
+})();
