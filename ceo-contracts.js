@@ -182,7 +182,7 @@
       const v = +am.value || 1000, t = getTier(v), cnt = pt.value === "inst" ? Math.min(60, Math.max(1, +ins.value || t.i)) : 1;
       draft = {
         no: "GJF-UK-" + Date.now().toString().slice(-6),
-        cl: target.querySelector("#cCl").value.trim() || "Doğrulanmış Üye",
+        cl: target.querySelector("#cCl").value.trim() || "Verified Member",
         taxNo: target.querySelector("#cTaxNo").value.trim() || "-",
         bizAddr: target.querySelector("#cBizAddr").value.trim() || "-",
         homeAddr: target.querySelector("#cHomeAddr").value.trim() || "-",
@@ -239,3 +239,4 @@
     }
   }, true);
 })();
+
