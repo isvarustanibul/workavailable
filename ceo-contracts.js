@@ -1,194 +1,35 @@
 ﻿(function () {
-  function getTier(a) {
-    if (a <= 1000) return { i: 4, f: 2 };
-    if (a <= 2000) return { i: 8, f: 2.5 };
-    if (a <= 3000) return { i: 12, f: 3 };
-    if (a <= 4000) return { i: 18, f: 3.5 };
-    if (a <= 5000) return { i: 24, f: 4 };
-    return { i: 30, f: 5 };
-  }
-
-  const L10N = {
-    ES: {
-      lang: "Español",
-      title: "CONTRATO MARCO DE CRÉDITO COMERCIAL B2B Y EJECUCIÓN LEGAL (2027)",
-      law: "Ley Aplicable: Leyes de Inglaterra y Gales (2027)",
-      secA: "SECCIÓN A — IDENTIDAD DEL PRESTATARIO, DOMICILIOS Y PLAN",
-      n: "Nombre / Empresa:", id: "ID / Pasaporte:", tx: "NIF / RFC:", co: "País:", bz: "Domicilio Comercial:", hm: "Domicilio Oficial:", am: "Crédito e Interés:", pl: "Plan Mensual:", fe: "Comisión Anticipada:",
-      a1: "<b>ARTÍCULO 1 — PARTES:</b> Entre <b>GotAJob FindYourPro Ltd</b> (Inglaterra y Gales) y <b>{cl}</b> (ID: {id}, RFC/NIF: {tx}) en <b>{co}</b>.",
-      a2: "<b>ARTÍCULO 2 — EXENCIÓN B2B (UK 2027):</b> Crédito exclusivamente comercial B2B.",
-      a3: "<b>ARTÍCULO 3 — USO EXCLUSIVO EN PLATAFORMA:</b> Límite de <b>{am}</b> válido solo para ofertas en <b>gotajobfindyourpro.com</b>. Prohibido efectivo o transferencia bancaria.",
-      a4: "<b>ARTÍCULO 4 — COMISIÓN ANTICIPADA ({fr}%):</b> Tarifa no reembolsable de <b>{fe}</b> vía <b>{bk}</b> antes de activar.",
-      a5: "<b>ARTÍCULO 5 — PAGO Y MORA:</b> El Prestatario pagará <b>{pl}</b>. El impago hace exigible la totalidad del saldo más gastos legales.",
-      a6: "<b>ARTÍCULO 6 — COBRO POR ABOGADOS LOCALES:</b> En caso de mora, GotAJob FindYourPro Ltd y los abogados en <b>{co}</b> pueden iniciar acciones judiciales con este contrato firmado.",
-      a7: "<b>ARTÍCULO 7 — LEY APLICABLE:</b> Regido por las <b>Leyes de Inglaterra y Gales (2027)</b> y ejecutable en <b>{co}</b>.",
-      lb: "PRESTAMISTA (GotAJob FindYourPro Ltd)", bb: "FIRMA ELECTRÓNICA DEL PRESTATARIO"
-    },
-    FR: {
-      lang: "Français",
-      title: "CONTRAT-CADRE DE CRÉDIT COMMERCIAL B2B ET EXÉCUTION LÉGALE (2027)",
-      law: "Droit Applicable : Lois d'Angleterre et du Pays de Galles (2027)",
-      secA: "SECTION A — IDENTITÉ DE L'EMPRUNTEUR, ADRESSES ET ÉCHÉANCIER",
-      n: "Nom / Société :", id: "Identité / Passeport :", tx: "Numéro Fiscal :", co: "Pays :", bz: "Adresse Pro :", hm: "Domicile Officiel :", am: "Crédit et Taux :", pl: "Plan Mensuel :", fe: "Frais Initiaux :",
-      a1: "<b>ARTICLE 1 — PARTIES :</b> Entre <b>GotAJob FindYourPro Ltd</b> (Angleterre et Pays de Galles) et <b>{cl}</b> (ID : {id}, Fiscal : {tx}) en <b>{co}</b>.",
-      a2: "<b>ARTICLE 2 — EXEMPTION B2B (UK 2027) :</b> Crédit strictement professionnel B2B.",
-      a3: "<b>ARTICLE 3 — USAGE EXCLUSIF PLATEFORME :</b> Limite de <b>{am}</b> valable uniquement sur <b>gotajobfindyourpro.com</b>. Aucun espèce ni virement.",
-      a4: "<b>ARTICLE 4 — FRAIS INITIAUX ({fr}%) :</b> Frais non remboursables de <b>{fe}</b> via <b>{bk}</b>.",
-      a5: "<b>ARTICLE 5 — PAIEMENT ET DÉFAUT :</b> L'Emprunteur paiera <b>{pl}</b>. Tout retard rend le solde exigible plus frais d'avocat.",
-      a6: "<b>ARTICLE 6 — RECOUVREMENT PAR AVOCAT :</b> En cas de défaut, les avocats désignés en <b>{co}</b> sont autorisés à agir en justice.",
-      a7: "<b>ARTICLE 7 — DROIT APPLICABLE :</b> Régie par les <b>Lois d'Angleterre et du Pays de Galles (2027)</b>, exécutoire en <b>{co}</b>.",
-      lb: "PRÊTEUR (GotAJob FindYourPro Ltd)", bb: "SIGNATURE ÉLECTRONIQUE DE L'EMPRUNTEUR"
-    },
-    DE: {
-      lang: "Deutsch",
-      title: "B2B-PLATTFORM-KREDIT- UND VOLLSTRECKUNGSRAHMENVERTRAG (2027)",
-      law: "Anwendbares Recht: Recht von England und Wales (2027)",
-      secA: "ABSCHNITT A — IDENTITÄT DES KREDITNEHMERS, ANSCHRIFTEN & PLAN",
-      n: "Name / Firma:", id: "Ausweis / Pass:", tx: "Steuernummer:", co: "Land:", bz: "Geschäftsadresse:", hm: "Wohnadresse:", am: "Kredit & Zins:", pl: "Monatsplan:", fe: "Vorausgebühr:",
-      a1: "<b>ARTIKEL 1 — PARTEIEN:</b> Zwischen <b>GotAJob FindYourPro Ltd</b> (England und Wales) und <b>{cl}</b> (ID: {id}, Steuer: {tx}) in <b>{co}</b>.",
-      a2: "<b>ARTIKEL 2 — B2B-AUSNAHME (UK 2027):</b> Ausschließlich gewerblicher B2B-Kredit.",
-      a3: "<b>ARTIKEL 3 — PLATTFORMBINDUNG:</b> Limit von <b>{am}</b> gilt nur für Gebote auf <b>gotajobfindyourpro.com</b>. Kein Bargeld, keine Überweisung.",
-      a4: "<b>ARTIKEL 4 — VORAUSGEBÜHR ({fr}%):</b> Nicht erstattungsfähige Gebühr von <b>{fe}</b> über <b>{bk}</b>.",
-      a5: "<b>ARTIKEL 5 — RÜCKZAHLUNG & VERZUG:</b> Zahlung von <b>{pl}</b>. Bei Verzug Gesamtfälligkeit inkl. Anwaltskosten.",
-      a6: "<b>ARTIKEL 6 — ANWALTLICHE VOLLSTRECKUNG:</b> Anwälte in <b>{co}</b> sind zur gerichtlichen Vollstreckung ermächtigt.",
-      a7: "<b>ARTIKEL 7 — RECHT:</b> Unterliegt dem <b>Recht von England und Wales (2027)</b>, vollstreckbar in <b>{co}</b>.",
-      lb: "KREDITGEBER (GotAJob FindYourPro Ltd)", bb: "ELEKTRONISCHE SIGNATUR KREDITNEHMER"
-    },
-    EN: {
-      lang: "English",
-      title: "MASTER B2B COMMERCIAL PLATFORM CREDIT & LEGAL ENFORCEMENT AGREEMENT (2027)",
-      law: "Governing Law: 2027 Laws of England and Wales",
-      secA: "SECTION A — BORROWER VERIFIED IDENTITY, ADDRESSES & FACILITY SCHEDULE",
-      n: "Borrower Name / Company:", id: "ID / Passport No:", tx: "Tax ID / VAT No:", co: "Country / Jurisdiction:", bz: "Business Address:", hm: "Residential Home Address:", am: "Credit Facility & Interest:", pl: "Monthly Repayment Plan:", fe: "Upfront Arrangement Fee:",
-      a1: "<b>ARTICLE 1 — PARTIES:</b> Between <b>GotAJob FindYourPro Ltd</b> (England & Wales) and <b>{cl}</b> (ID: {id}, Tax ID: {tx}) in <b>{co}</b>.",
-      a2: "<b>ARTICLE 2 — B2B EXEMPTION (2027 UK LAW):</b> Strictly commercial B2B facility.",
-      a3: "<b>ARTICLE 3 — PLATFORM-ONLY RESTRICTION:</b> Limit of <b>{am}</b> valid exclusively for bidding on <b>gotajobfindyourpro.com</b>. Zero cash or wire transfers.",
-      a4: "<b>ARTICLE 4 — UPFRONT FEE ({fr}%):</b> Non-refundable fee of <b>{fe}</b> payable via <b>{bk}</b>.",
-      a5: "<b>ARTICLE 5 — REPAYMENT & DEFAULT:</b> Borrower agrees to pay <b>{pl}</b>. Default triggers immediate acceleration and legal fees.",
-      a6: "<b>ARTICLE 6 — LOCAL COUNSEL ENFORCEMENT:</b> Appointed attorneys in <b>{co}</b> are irrevocably authorized to initiate court recovery.",
-      a7: "<b>ARTICLE 7 — GOVERNING LAW:</b> Governed by the <b>2027 Laws of England and Wales</b>, enforceable in <b>{co}</b>.",
-      lb: "LENDER (GotAJob FindYourPro Ltd)", bb: "BORROWER ELECTRONIC SIGNATURE"
-    }
+  function tier(a) { return a <= 1000 ? [4, 2] : a <= 2000 ? [8, 2.5] : a <= 3000 ? [12, 3] : a <= 4000 ? [18, 3.5] : a <= 5000 ? [24, 4] :; }
+  const T = {
+    ES: ["Español", "CONTRATO MARCO DE CRÉDITO B2B Y EJECUCIÓN LEGAL (2027)", "Ley Aplicable: Leyes de Inglaterra y Gales (2027)", "Prestatario", "ID / Pasaporte", "RFC / NIF", "País", "Domicilio Comercial", "Domicilio Oficial", "Crédito (0% Interés)", "Plan Mensual", "Comisión Anticipada", "ARTÍCULO 1: Celebrado entre GotAJob FindYourPro Ltd (Inglaterra y Gales) y el Prestatario arriba indicado.", "ARTÍCULO 2: Crédito exclusivamente comercial B2B para ofertar en gotajobfindyourpro.com. Prohibido efectivo o transferencia bancaria.", "ARTÍCULO 3: Comisión inicial no reembolsable pagadera por adelantado antes de activar.", "ARTÍCULO 4: El impago hace exigible la totalidad del saldo más gastos legales y abogados locales en el país del Prestatario."],
+    FR: ["Français", "CONTRAT-CADRE DE CRÉDIT B2B ET EXÉCUTION LÉGALE (2027)", "Droit Applicable : Lois d'Angleterre et du Pays de Galles (2027)", "Emprunteur", "ID / Passeport", "Numéro Fiscal", "Pays", "Adresse Pro", "Domicile Officiel", "Crédit (0% Intérêt)", "Plan Mensuel", "Frais Initiaux", "ARTICLE 1 : Conclu entre GotAJob FindYourPro Ltd (Angleterre et Pays de Galles) et l'Emprunteur ci-dessus.", "ARTICLE 2 : Crédit strictement professionnel B2B pour soumettre des devis sur gotajobfindyourpro.com. Aucun espèce ni virement.", "ARTICLE 3 : Frais initiaux non remboursables payables d'avance avant activation.", "ARTICLE 4 : Tout retard rend le solde exigible plus frais d'avocat local."],
+    DE: ["Deutsch", "B2B-PLATTFORM-KREDIT- UND VOLLSTRECKUNGSVERTRAG (2027)", "Anwendbares Recht: Recht von England und Wales (2027)", "Kreditnehmer", "Ausweis / Pass", "Steuernummer", "Land", "Geschäftsadresse", "Wohnadresse", "Kredit (0% Zins)", "Monatsplan", "Vorausgebühr", "ARTIKEL 1: Geschlossen zwischen GotAJob FindYourPro Ltd (England und Wales) und dem oben genannten Kreditnehmer.", "ARTIKEL 2: Gewerblicher B2B-Kredit nur für Gebote auf gotajobfindyourpro.com. Kein Bargeld, keine Überweisung.", "ARTIKEL 3: Nicht erstattungsfähige Vorausgebühr vor Aktivierung zahlbar.", "ARTIKEL 4: Verzug führt zur sofortigen Gesamtfälligkeit inkl. lokaler Anwaltskosten."],
+    EN: ["English", "MASTER B2B COMMERCIAL CREDIT & LEGAL ENFORCEMENT AGREEMENT (2027)", "Governing Law: 2027 Laws of England and Wales", "Borrower", "ID / Passport", "Tax / VAT ID", "Country", "Business Address", "Home Address", "Credit (0% APR)", "Monthly Plan", "Upfront Fee", "ARTICLE 1: Entered into between GotAJob FindYourPro Ltd (England & Wales) and the Borrower above.", "ARTICLE 2: Strictly commercial B2B credit for bidding on gotajobfindyourpro.com only. Zero cash or wire transfers.", "ARTICLE 3: Non-refundable upfront arrangement fee payable prior to activation.", "ARTICLE 4: Default triggers immediate acceleration and full local attorney recovery costs."]
   };
-  function getLang(c) {
-    const s = String(c || "").toUpperCase();
-    if (s.includes("(MX)") || s.includes("(ES)") || s.includes("(AR)") || s.includes("(CO)") || s.includes("(CL)") || s.includes("MEXICO") || s.includes("SPAIN")) return L10N.ES;
-    if (s.includes("(FR)") || s.includes("(BE)") || s.includes("(LU)") || s.includes("FRANCE")) return L10N.FR;
-    if (s.includes("(DE)") || s.includes("(AT)") || s.includes("(CH)") || s.includes("GERMANY")) return L10N.DE;
-    return L10N.EN;
+  function lang(c) { const s = String(c).toUpperCase(); return /MX|ES|AR|CO|CL|MEXICO|SPAIN/.test(s) ? T.ES : /FR|BE|LU|FRANCE/.test(s) ? T.FR : /DE|AT|CH|GERMANY/.test(s) ? T.DE : T.EN; }
+  function doc(d) {
+    const L = lang(d.co);
+    const r = [[L[3], d.cl], [L[4], d.id], [L[5], d.tx], [L[6], d.co], [L[7], d.bz], [L[8], d.hm], [L[9], d.am], [L[10], d.pl], [L[11], d.fe]].map(x => `<tr><td style="padding:5px;border:1px solid #cbd5e1;width:38%"><b>${x[0]}:</b></td><td style="padding:5px;border:1px solid #cbd5e1">${x[1]}</td></tr>`).join("");
+    return `<div id="printableContractDoc" translate="no" class="notranslate" style="background:#fff;border:1px solid #0f172a;padding:15px;border-radius:8px;font-family:Georgia,serif;font-size:12.5px;line-height:1.5;max-height:340px;overflow-y:auto"><div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:8px"><b>${L[1]}</b><br><small>Ref: <b>${d.no}</b> | ${d.dt} | Language: <b>${L[0]}</b> | ${L[2]}</small></div><table style="width:100%;border-collapse:collapse;margin-bottom:8px;font-size:12px">${r}</table><p><b>${L[12]}</b></p><p>${L[13]}</p><p>${L[14]}</p><p>${L[15]}</p><div style="margin-top:10px;padding-top:8px;border-top:1px solid #0f172a;display:flex;justify-content:space-between;font-size:12px"><div><b>GotAJob FindYourPro Ltd (UK)</b><br>CEO Approved</div><div style="text-align:right"><b>${d.cl}</b> (ID: ${d.id})<br>E-Sign: <i style="color:#1d4ed8">${d.cl}</i> · <code>${d.hs}</code></div></div></div>`;
   }
-
-  function buildDoc(d) {
-    const L = getLang(d.co);
-    const f = t => t.replace(/\{cl\}/g, d.cl).replace(/\{id\}/g, d.idNo).replace(/\{tx\}/g, d.taxNo).replace(/\{co\}/g, d.co).replace(/\{am\}/g, d.am).replace(/\{pl\}/g, d.pl).replace(/\{fr\}/g, d.feeRate).replace(/\{fe\}/g, d.fe).replace(/\{bk\}/g, d.bk);
-    const rows = [
-      [L.n, "<b>" + d.cl + "</b>"],
-      [L.id, d.idNo],
-      [L.tx, d.taxNo],
-      [L.co, d.co],
-      [L.bz, d.bizAddr],
-      [L.hm, "<b>" + d.homeAddr + "</b>"],
-      [L.am, "<b>" + d.am + "</b> (0.00% APR)"],
-      [L.pl, "<b>" + d.pl + "</b>"],
-      [L.fe, "<b>" + d.fe + "</b> (" + d.bk + ")"]
-    ].map(r => "<tr><td style='padding:5px;border:1px solid #cbd5e1;width:38%;'><b>" + r[0] + "</b></td><td style='padding:5px;border:1px solid #cbd5e1;'>" + r[1] + "</td></tr>").join("");
-
-    return "<div id='printableContractDoc' translate='no' class='notranslate' style='background:#fff;border:1px solid #0f172a;padding:16px;border-radius:8px;font-family:Georgia,serif;font-size:12.5px;line-height:1.55;color:#0f172a;max-height:350px;overflow-y:auto;'>" +
-      "<div style='text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px;'><b style='font-size:14px;'>" + L.title + "</b><br><small>Ref: <b>" + d.no + "</b> | Date: <b>" + d.date + "</b> | Language: <b>" + L.lang + "</b> | " + L.law + "</small></div>" +
-      "<table style='width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px;border:1px solid #0f172a;'><tr style='background:#f1f5f9;'><th colspan='2' style='padding:6px;text-align:left;border-bottom:1px solid #0f172a;'>" + L.secA + "</th></tr>" + rows + "</table>" +
-      "<p>" + f(L.a1) + "</p><p>" + f(L.a2) + "</p><p>" + f(L.a3) + "</p><p>" + f(L.a4) + "</p><p>" + f(L.a5) + "</p><p>" + f(L.a6) + "</p><p>" + f(L.a7) + "</p>" +
-      "<table style='width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;border:1px solid #0f172a;'><tr style='background:#f1f5f9;'><th style='padding:6px;text-align:left;border:1px solid #0f172a;width:50%;'>" + L.lb + "</th><th style='padding:6px;text-align:left;border:1px solid #0f172a;width:50%;'>" + L.bb + "</th></tr>" +
-      "<tr><td style='padding:7px;border:1px solid #0f172a;'><b>GotAJob FindYourPro Ltd (UK)</b><br>Authorized: <b>CEO</b> · Sealed</td><td style='padding:7px;border:1px solid #0f172a;'><b>" + d.cl + "</b> (ID: " + d.idNo + ")<br>E-Sign: <span style='font-family:cursive;font-size:14px;color:#1d4ed8;'>" + d.cl + "</span><br>Hash: <code>" + d.hs + "</code></td></tr></table></div>";
-  }
-  window.rejectSavedContract = function (i) {
-    const a = JSON.parse(localStorage.getItem("gjf_signed_contracts") || "[]");
-    if (!a[i]) return;
-    a[i].status = "CEO Tarafından Reddedildi";
-    localStorage.setItem("gjf_signed_contracts", JSON.stringify(a));
-    const t = document.querySelector(".modal-content div[style*='border']") || document.body;
-    window.renderCEOContracts(t);
-  };
-
-  window.deleteSavedContract = function (i) {
-    if (!confirm("Bu sözleşmeyi silmek istiyor musunuz?")) return;
-    const a = JSON.parse(localStorage.getItem("gjf_signed_contracts") || "[]");
-    a.splice(i, 1);
-    localStorage.setItem("gjf_signed_contracts", JSON.stringify(a));
-    const t = document.querySelector(".modal-content div[style*='border']") || document.body;
-    window.renderCEOContracts(t);
-  };
-
-  window.renderCEOContracts = function (target) {
-    if (!target) return;
-    const base = [
-      { name: "Mexico", code: "MX", currency: "$" },
-      { name: "Spain", code: "ES", currency: "€" },
-      { name: "France", code: "FR", currency: "€" },
-      { name: "Germany", code: "DE", currency: "€" },
-      { name: "United Kingdom", code: "GB", currency: "£" },
-      { name: "United States", code: "US", currency: "$" }
-    ];
-    const all = base.concat((window.EUROPEAN_COUNTRIES || []).filter(c => !base.some(b => b.code === c.code)));
-    const opts = all.map(x => "<option value='" + x.name + " (" + x.code + ")'>" + x.name + " (" + x.code + ")</option>").join("");
+  window.delC = function (i) { const a = JSON.parse(localStorage.getItem("gjf_signed_contracts") || "[]"); a.splice(i, 1); localStorage.setItem("gjf_signed_contracts", JSON.stringify(a)); window.renderCEOContracts(document.querySelector(".modal-content div[style*='border']")); };
+  window.renderCEOContracts = function (t) {
+    if (!t) return;
+    const cs = ["Mexico (MX)", "Spain (ES)", "France (FR)", "Germany (DE)", "Italy (IT)", "Netherlands (NL)", "United Kingdom (GB)", "United States (US)"].map(x => `<option value="${x}">${x}</option>`).join("");
     const list = JSON.parse(localStorage.getItem("gjf_signed_contracts") || "[]");
-    let draft = null;
-
-    target.innerHTML =
-      "<h2>📄 Elektronik Sözleşmeler & Çok Dilli İcra Dosyası (2027 UK Law)</h2>" +
-      "<div style='display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#f7f8fa;padding:11px;border-radius:8px;border:1px solid #ddd;margin-bottom:8px;font-size:12px;'>" +
-      "<div><b>Borçlu Adı Soyadı / Firma *</b><input id='cCl' placeholder='Carlos Mendez' style='width:100%;padding:6px;' /></div>" +
-      "<div><b>Kimlik / Pasaport No *</b><input id='cIdNo' placeholder='P123456789' style='width:100%;padding:6px;' /></div>" +
-      "<div><b>Vergi / Sicil No *</b><input id='cTaxNo' placeholder='RFC123456' style='width:100%;padding:6px;' /></div>" +
-      "<div><b>Ülke (Sözleşme Dilini Belirler)</b><select id='cCo' style='width:100%;padding:6px;'>" + opts + "</select></div>" +
-      "<div><b>İş Yeri Adresi</b><input id='cBizAddr' placeholder='Cadde, No, Şehir' style='width:100%;padding:6px;' /></div>" +
-      "<div><b>Resmi Ev Adresi *</b><input id='cHomeAddr' placeholder='Resmi Ev Adresi' style='width:100%;padding:6px;' /></div>" +
-      "<div><b>Kredi Tutarı</b><div style='display:flex;gap:4px;'><input id='cAm' type='number' value='1000' style='width:70%;padding:6px;' /><select id='cCu' style='width:30%;padding:6px;'><option>$</option><option>€</option></select></div></div>" +
-      "<div><b>Peşin Dosya Masrafı</b><input id='cFe' value='%2 — $20.00' readonly style='width:100%;padding:6px;background:#eaf8ee;font-weight:bold;' /></div>" +
-      "<div><b>Taksit (1–60 Ay)</b><div style='display:flex;gap:4px;'><select id='cPt' style='width:65%;padding:6px;'><option value='inst'>Taksitli</option><option value='cash'>Taksitsiz</option></select><input id='cIn' type='number' value='4' min='1' max='60' style='width:35%;padding:6px;' /></div></div>" +
-      "<div><b>Aylık Taksit</b><input id='cMo' value='4 x $250.00 / Ay' readonly style='width:100%;padding:6px;background:#eef6ff;border:1px solid #2563eb;font-weight:bold;color:#1d4ed8;' /></div>" +
-      "<div style='grid-column:span 2;'><b>Tahsilat Kanalı</b><select id='cBk' style='width:100%;padding:6px;'><option>UK Corporate Bank — Faster Payments / SEPA / SWIFT</option><option>Pending UK Company & Bank Account</option></select></div></div>" +
-      "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;'>" +
-      "<button type='button' id='bGen' class='btn-outline'>Sözleşme Oluştur</button>" +
-      "<button type='button' id='bApp' class='btn-primary'>Elektronik İmzaya Gönder & Arşivle</button>" +
-      "<button type='button' id='bCancel' class='btn-outline' style='color:#dc2626;border-color:#dc2626;'>✖ Taslağı İptal Et</button>" +
-      "<button type='button' id='bPrt' class='btn-outline' style='display:none;'>🖨️ Yazdır / PDF</button></div>" +
-      "<div id='cPrv' style='margin-bottom:10px;'></div>" +
-      "<div style='border-top:1px solid #ddd;padding-top:8px;'><b>📁 Arşivlenen Sözleşmeler (" + list.length + ")</b><div id='cArc' style='max-height:150px;overflow-y:auto;margin-top:6px;'></div></div>";
-
-    const arc = target.querySelector("#cArc");
-    arc.innerHTML = list.length ? list.map((x, i) => "<div style='background:#f7f8fa;border:1px solid #ddd;padding:7px;margin-bottom:5px;border-radius:6px;font-size:12px;display:flex;justify-content:space-between;align-items:center;'><div><b>" + x.no + "</b> — " + x.cl + " | " + x.co + " | <b>" + x.am + "</b> <span style='color:#2cb34f;'>[" + (x.status || "CEO Onaylı") + "]</span></div><div style='display:flex;gap:4px;'><button type='button' class='btn-outline' style='padding:3px 7px;font-size:11px;' onclick='window.rejectSavedContract(" + i + ")'>Reddet</button><button type='button' class='btn-outline' style='padding:3px 7px;font-size:11px;color:#dc2626;' onclick='window.deleteSavedContract(" + i + ")'>Sil</button></div></div>").join("") : "<small>Henüz sözleşme yok.</small>";
-
-    const am = target.querySelector("#cAm"), cu = target.querySelector("#cCu"), fe = target.querySelector("#cFe"), pt = target.querySelector("#cPt"), ins = target.querySelector("#cIn"), mo = target.querySelector("#cMo"), bk = target.querySelector("#cBk"), co = target.querySelector("#cCo");
-    function upd() {
-      const v = +am.value || 1000, t = getTier(v), cnt = pt.value === "inst" ? Math.min(60, Math.max(1, +ins.value || t.i)) : 1;
-      fe.value = "%" + t.f + " — " + cu.value + (v * t.f / 100).toFixed(2);
-      mo.value = pt.value === "inst" ? cnt + " x " + cu.value + (v / cnt).toFixed(2) + " / Ay" : "Tek Ödeme: " + cu.value + v.toFixed(2);
-      if (draft) make();
-    }
-    am.oninput = () => { const t = getTier(+am.value || 1000); if (pt.value === "inst") ins.value = t.i; upd(); };
-    cu.onchange = upd; ins.oninput = upd;
-    pt.onchange = () => { ins.disabled = pt.value !== "inst"; if (pt.value !== "inst") ins.value = 1; upd(); };
-
-    function make() {
-      const v = +am.value || 1000, t = getTier(v), cnt = pt.value === "inst" ? Math.min(60, Math.max(1, +ins.value || t.i)) : 1;
-      draft = { no: "GJF-UK-" + Date.now().toString().slice(-6), cl: target.querySelector("#cCl").value.trim() || "Verified Borrower", idNo: target.querySelector("#cIdNo").value.trim() || "ID-VERIFIED", taxNo: target.querySelector("#cTaxNo").value.trim() || "TAX-VERIFIED", bizAddr: target.querySelector("#cBizAddr").value.trim() || "N/A", homeAddr: target.querySelector("#cHomeAddr").value.trim() || "Verified Address", co: co.value, am: cu.value + v.toFixed(2), fe: cu.value + (v * t.f / 100).toFixed(2) + " (" + t.f + "%)", feeRate: t.f, pl: pt.value === "inst" ? cnt + "x " + cu.value + (v / cnt).toFixed(2) + "/mo" : "1x " + cu.value + v.toFixed(2), bk: bk.value, date: new Date().toLocaleDateString("en-GB"), status: "CEO Onaylı", hs: "ESIGN-" + Math.random().toString(36).slice(2, 9).toUpperCase() };
-      target.querySelector("#cPrv").innerHTML = buildDoc(draft);
-      target.querySelector("#bPrt").style.display = "inline-block";
-    }
-
-    target.querySelector("#bGen").onclick = make;
-    co.onchange = make;
-    target.querySelector("#bCancel").onclick = () => { draft = null; target.querySelector("#cPrv").innerHTML = ""; target.querySelector("#bPrt").style.display = "none"; };
-    target.querySelector("#bApp").onclick = () => { if (!draft) make(); const a = JSON.parse(localStorage.getItem("gjf_signed_contracts") || "[]"); a.unshift(draft); localStorage.setItem("gjf_signed_contracts", JSON.stringify(a)); alert("Sözleşme seçilen ülkenin dilinde kaydedildi!"); window.renderCEOContracts(target); };
-    target.querySelector("#bPrt").onclick = () => { const el = target.querySelector("#printableContractDoc"); if (!el) return; const w = window.open("", "_blank"); w.document.write("<html><body style='padding:30px;'>" + el.outerHTML + "</body></html>"); w.document.close(); w.print(); };
+    let d = null;
+    t.innerHTML = `<h2>📄 Elektronik Sözleşmeler (2027 UK Law)</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f7f8fa;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:8px;font-size:12px"><div><b>Borçlu Ad Soyad / Firma</b><input id="cCl" placeholder="Carlos Mendez" style="width:100%;padding:5px"></div><div><b>Kimlik / Pasaport No</b><input id="cId" placeholder="P12345678" style="width:100%;padding:5px"></div><div><b>Vergi / Sicil No</b><input id="cTx" placeholder="RFC123456" style="width:100%;padding:5px"></div><div><b>Ülke (Sözleşme Dili)</b><select id="cCo" style="width:100%;padding:5px">${cs}</select></div><div><b>İş Yeri Adresi</b><input id="cBz" placeholder="İş Adresi" style="width:100%;padding:5px"></div><div><b>Resmi Ev Adresi</b><input id="cHm" placeholder="Ev Adresi" style="width:100%;padding:5px"></div><div><b>Kredi Tutarı</b><div style="display:flex;gap:4px"><input id="cAm" type="number" value="1000" style="width:70%;padding:5px"><select id="cCu" style="width:30%;padding:5px"><option>$</option><option>€</option></select></div></div><div><b>Taksit (1-60 Ay) & Masraf</b><input id="cIn" type="number" value="4" min="1" max="60" style="width:100%;padding:5px"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button type="button" id="bGen" class="btn-outline">Sözleşme Oluştur</button><button type="button" id="bApp" class="btn-primary">E-İmzaya Gönder & Arşivle</button><button type="button" id="bClr" class="btn-outline" style="color:#dc2626">İptal Et</button><button type="button" id="bPrt" class="btn-outline" style="display:none">🖨️ Yazdır / PDF</button></div><div id="cPrv" style="margin-bottom:8px"></div><div style="border-top:1px solid #ddd;padding-top:6px"><b>📁 Arşiv (${list.length})</b><div style="max-height:130px;overflow-y:auto;margin-top:4px">${list.map((x, i) => `<div style="background:#f7f8fa;border:1px solid #ddd;padding:6px;margin-bottom:4px;border-radius:6px;font-size:12px;display:flex;justify-content:space-between"><span><b>${x.no}</b> — ${x.cl} | ${x.co} | <b>${x.am}</b></span><button type="button" onclick="delC(${i})" style="color:#dc2626;border:none;background:none;cursor:pointer;font-weight:bold">Sil</button></div>`).join("") || "<small>Kayıt yok.</small>"}</div></div>`;
+    const make = () => {
+      const v = +t.querySelector("#cAm").value || 1000, cu = t.querySelector("#cCu").value, [ti, tf] = tier(v), cnt = Math.min(60, Math.max(1, +t.querySelector("#cIn").value || ti));
+      d = { no: "GJF-" + Date.now().toString().slice(-6), cl: t.querySelector("#cCl").value || "Verified Borrower", id: t.querySelector("#cId").value || "ID-VERIFIED", tx: t.querySelector("#cTx").value || "TAX-VERIFIED", bz: t.querySelector("#cBz").value || "N/A", hm: t.querySelector("#cHm").value || "Verified Address", co: t.querySelector("#cCo").value, am: cu + v.toFixed(2), pl: `${cnt}x ${cu}${(v / cnt).toFixed(2)}/mo`, fe: `${cu}${(v * tf / 100).toFixed(2)} (${tf}%)`, dt: new Date().toLocaleDateString("en-GB"), hs: "ESIGN-" + Math.random().toString(36).slice(2, 8).toUpperCase() };
+      t.querySelector("#cPrv").innerHTML = doc(d);
+      t.querySelector("#bPrt").style.display = "inline-block";
+    };
+    t.querySelector("#bGen").onclick = make;
+    t.querySelector("#cCo").onchange = make;
+    t.querySelector("#bClr").onclick = () => { d = null; t.querySelector("#cPrv").innerHTML = ""; t.querySelector("#bPrt").style.display = "none"; };
+    t.querySelector("#bApp").onclick = () => { if (!d) make(); const a = JSON.parse(localStorage.getItem("gjf_signed_contracts") || "[]"); a.unshift(d); localStorage.setItem("gjf_signed_contracts", JSON.stringify(a)); window.renderCEOContracts(t); };
+    t.querySelector("#bPrt").onclick = () => { const w = window.open("", "_blank"); w.document.write("<html><body style='padding:25px'>" + t.querySelector("#printableContractDoc").outerHTML + "</body></html>"); w.document.close(); w.print(); };
   };
-
-  document.addEventListener("click", function (e) {
-    const b = e.target.closest("button");
-    if (b && b.textContent.trim() === "Elektronik Sözleşmeler") {
-      e.stopImmediatePropagation();
-      const m = b.closest(".modal-content") || document.body, t = m.querySelector("div[style*='border:1px solid #ddd']") || m.querySelector("div[style*='border']");
-      setTimeout(() => window.renderCEOContracts(t), 20);
-    }
-  }, true);
+  document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.textContent.trim() === "Elektronik Sözleşmeler") { e.stopImmediatePropagation(); const box = (b.closest(".modal-content") || document.body).querySelector("div[style*='border']"); setTimeout(() => window.renderCEOContracts(box), 10); } }, true);
 })();
